@@ -1,0 +1,13 @@
+services:
+  vault-backup:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vault-backup:latest
+    environment:
+      - VAULT_ADDR=http://host.docker.internal:49398
+      - VAULT_TOKEN=root
+    volumes:
+      - ./backups:/backup
+      - ./backup.sh:/backup.sh
+      - ./restore.sh:/restore.sh
